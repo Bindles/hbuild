@@ -4,6 +4,7 @@ Run: python scripts/e2e-counter.py   (from the hbuild repo root, after `cargo bu
 """
 import os
 import queue
+import re
 import shutil
 import subprocess
 import sys
@@ -69,10 +70,13 @@ def main():
     if os.path.isdir(HOME):
         shutil.rmtree(HOME)
     original = open(WORKER, encoding="utf-8").read()
-    assert "worker v1" in original
+    match = re.search(r"worker v\d+", original)
+    assert match, "worker version marker not found"
+    base_label = match.group(0)
+    next_label = "worker v2" if base_label != "worker v2" else "worker v3"
     failures = []
     try:
-        print("1) first offer (worker v1)")
+        print(f"1) first offer ({base_label})")
         r = watch_once()
         assert r.returncode == 0 and "offered" in r.stdout, r.stdout + r.stderr
 
@@ -81,10 +85,10 @@ def main():
         host.until("commands:")
         host.send("value")
         line = host.until("gen 1:")
-        expect(line, "count is 0 (worker v1)")
+        expect(line, f"count is 0 ({base_label})")
 
-        print("3) edit worker v1 -> v2, offer again")
-        open(WORKER, "w", encoding="utf-8").write(original.replace("worker v1", "worker v2"))
+        print(f"3) edit {base_label} -> {next_label}, offer again")
+        open(WORKER, "w", encoding="utf-8").write(original.replace(base_label, next_label))
         r = watch_once()
         assert r.returncode == 0 and "offered" in r.stdout, r.stdout + r.stderr
 
@@ -94,7 +98,7 @@ def main():
         host.until("count = 1")
         host.send("value")
         line = host.until("gen 2:")
-        expect(line, "count is 1", "worker v2")
+        expect(line, "count is 1", next_label)
 
         print("5) broken worker -> old keeps serving")
         broken = original.replace("fn handle(method: &str", "fn handle(method: &str BROKEN_SYNTAX")
@@ -105,17 +109,17 @@ def main():
         time.sleep(0.6)
         host.send("value")
         line = host.until("gen 2:")
-        expect(line, "count is 1", "worker v2")
+        expect(line, "count is 1", next_label)
         assert not any("[gen 3]" in l for l in host.seen), "must not swap on broken build"
 
-        print("6) rollback request -> previous generation (v1) is live again")
+        print(f"6) rollback request -> previous generation ({base_label}) is live again")
         open(WORKER, "w", encoding="utf-8").write(original)
         os.makedirs(os.path.join(HOME, "counter", "inbox"), exist_ok=True)
         open(os.path.join(HOME, "counter", "inbox", "rollback.req"), "w").write("")
         host.until("rolled back to")
         host.send("value")
         line = host.until("gen 3:")
-        expect(line, "count is 1", "worker v1")
+        expect(line, "count is 1", base_label)
 
         host.send("quit")
         host.proc.wait(timeout=10)
