@@ -78,13 +78,15 @@ wait_synced_offer() { # log, min_offer_count, timeout_s
 
 stop_pid() { # $1 = bash job pid; map to the Windows pid on Git Bash (kill alone can leave it)
   local winpid child
-  winpid="$(ps -W 2>/dev/null | awk -v p="$1" '$1 == p { print $4 }' | head -1)"
+  # `ps -W` exists on Linux too (procps: wide output), so the pipeline may
+  # return non-zero under pipefail when head closes the pipe; ignore it there.
+  winpid="$(ps -W 2>/dev/null | awk -v p="$1" '$1 == p { print $4 }' | head -1 || true)"
   [ -n "$winpid" ] || winpid="$1"
   kill "$1" 2>/dev/null || true
   sleep 0.3
   if command -v taskkill >/dev/null 2>&1; then
     taskkill //F //PID "$winpid" >/dev/null 2>&1 || true
-    for child in $(ps -W 2>/dev/null | awk -v p="$1" '$2 == p { print $4 }'); do
+    for child in $(ps -W 2>/dev/null | awk -v p="$1" '$2 == p { print $4 }' || true); do
       taskkill //F //PID "$child" >/dev/null 2>&1 || true
     done
   fi
