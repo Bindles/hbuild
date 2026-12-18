@@ -84,5 +84,6 @@ Linux check and the real two-PC run: pending (linux-buffy) — steps in [docs/TW
 - [AGENTS.md](AGENTS.md) — rules for agents
 - [docs/ADOPT.md](docs/ADOPT.md) — add hbuild to an app (config, worker, host embed, CI)
 - [docs/AGENT-WORKFLOWS.md](docs/AGENT-WORKFLOWS.md) — 1-agent and 2-agent runbooks
+- [docs/DUAL-OS-HOT-RELOAD.md](docs/DUAL-OS-HOT-RELOAD.md) — the Linux + Windows loop on one page (`scripts/two-pc-evidence.py` records it)
 - [docs/TWO-PC-CHECKLIST.md](docs/TWO-PC-CHECKLIST.md) — the Linux + Windows proof checklist
 - [docs/SUBSECOND.md](docs/SUBSECOND.md) — subsecond test on Windows + comparison with iron hot reload

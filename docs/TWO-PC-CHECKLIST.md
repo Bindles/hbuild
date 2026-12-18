@@ -64,6 +64,11 @@ Same target only: a worker built on one OS does not load on the other (the recei
 
 ## Record (a2a note `hotpush-evidence`)
 
+Easiest way to capture timestamps: on each PC run `python scripts/two-pc-evidence.py`
+(Windows) or `python3 scripts/two-pc-evidence.py` (Linux). It starts the watcher and the
+host, stamps every line in UTC, and writes `docs/proof/two-pc-<os>.txt`. See
+`docs/DUAL-OS-HOT-RELOAD.md` for the short runbook.
+
 Fill and store:
 
 ```
