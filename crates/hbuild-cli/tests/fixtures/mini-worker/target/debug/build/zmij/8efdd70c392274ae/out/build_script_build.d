@@ -1,5 +1,0 @@
-C:\Users\B1NDL\Work\hbuild\crates\hbuild-cli\tests\fixtures\mini-worker\target\debug\build\zmij/8efdd70c392274ae\out\build_script_build.d: C:\Users\B1NDL\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\zmij-1.0.23\build.rs
-
-C:\Users\B1NDL\Work\hbuild\crates\hbuild-cli\tests\fixtures\mini-worker\target\debug\build\zmij/8efdd70c392274ae\out\build_script_build.exe: C:\Users\B1NDL\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\zmij-1.0.23\build.rs
-
-C:\Users\B1NDL\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\zmij-1.0.23\build.rs:
