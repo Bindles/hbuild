@@ -1,0 +1,11 @@
+[package]
+name = "counter-host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+hbuild-core = { path = "../../../crates/hbuild-core" }
+hbuild-json = { path = "../../../crates/hbuild-json" }
+serde_json.workspace = true

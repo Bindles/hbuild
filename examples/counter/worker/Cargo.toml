@@ -1,0 +1,13 @@
+[package]
+name = "counter-worker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+hbuild-json = { path = "../../../crates/hbuild-json" }
+serde_json.workspace = true

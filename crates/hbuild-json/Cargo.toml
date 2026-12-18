@@ -1,0 +1,10 @@
+[package]
+name = "hbuild-json"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "JSON worker adapter for hbuild: export_json! + JsonWorker"
+
+[dependencies]
+hotreload.workspace = true
+serde_json.workspace = true

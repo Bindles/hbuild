@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/hbuild-core",
+    "crates/hbuild-json",
+    "crates/hbuild-cli",
+    "examples/counter/host",
+    "examples/counter/worker",
+]
+exclude = [
+    "crates/hbuild-core/tests/fixtures/worker",
+    "crates/hbuild-cli/tests/fixtures/mini-worker",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = "0.4"
+# iron's framework-neutral hotreload engine. Pinned by rev; not on crates.io.
+hotreload = { package = "hotreload-cabi", git = "https://github.com/Bindles/iron", rev = "34cf2eb395b7b890405e0bed8df1639eb1f98487" }

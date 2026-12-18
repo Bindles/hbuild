@@ -1,0 +1,13 @@
+[package]
+name = "hbuild-fixture-worker"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+hotreload = { package = "hotreload-cabi", git = "https://github.com/Bindles/iron", rev = "34cf2eb395b7b890405e0bed8df1639eb1f98487", default-features = false }
+
+[workspace]

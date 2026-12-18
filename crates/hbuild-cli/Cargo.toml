@@ -1,0 +1,19 @@
+[package]
+name = "hbuild-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "hbuild: build, offer and push hot-reloadable worker generations"
+
+[lib]
+name = "hbuild_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hbuild"
+path = "src/main.rs"
+
+[dependencies]
+hbuild-core = { path = "../hbuild-core" }
+hotreload.workspace = true
+serde_json.workspace = true

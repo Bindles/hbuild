@@ -1,0 +1,5 @@
+[app]
+name = "counter"
+worker_manifest = "worker/Cargo.toml"
+worker_package = "counter-worker"
+watch = ["worker/src"]
