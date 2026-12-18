@@ -126,7 +126,8 @@ def main():
             print(f"  {name}: exists")
         inbox = sorted(os.listdir(os.path.join(HOME, "counter", "inbox")))
         print("  inbox:", inbox)
-        assert len([f for f in inbox if f.endswith(".dll")]) == 2, inbox  # current + previous only (pruned)
+        artifacts = [f for f in inbox if f.endswith((".dll", ".so"))]
+        assert len(artifacts) == 2, inbox  # current + previous only (pruned)
         print("PASS")
     except AssertionError as exc:
         failures.append(str(exc))
